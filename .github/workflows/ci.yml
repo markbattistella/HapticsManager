@@ -23,4 +23,4 @@ jobs:
           SDK_PATH="$(xcrun --sdk iphonesimulator --show-sdk-path)"
           swift build \
             --sdk "$SDK_PATH" \
-            --triple arm64-apple-ios14.0-simulator
+            --triple arm64-apple-ios15.0-simulator
