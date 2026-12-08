@@ -34,6 +34,20 @@ public final class HapticEngineManager {
   /// Tracks whether the shared engine is expected to be running.
   private var isEngineRunning = false
 
+  /// Rises whenever the engine stops or resets, so long-lived players know to start again.
+  private(set) var generation = 0
+
+  /// Set to `true` when the app never plays audio through the haptic engine: it then has no need of the audio
+  /// session. Off by default. Takes effect the next time the engine starts.
+  public var playsHapticsOnly = false {
+    didSet { engine?.playsHapticsOnly = playsHapticsOnly }
+  }
+
+  /// Set to `true` to let the system stop an idle engine to save power. Off by default.
+  public var isAutoShutdownEnabled = false {
+    didSet { engine?.isAutoShutdownEnabled = isAutoShutdownEnabled }
+  }
+
   /// Creates a new engine manager.
   ///
   /// The initializer is private to enforce the use of the shared instance.
@@ -55,6 +69,8 @@ public final class HapticEngineManager {
     }
 
     let newEngine = try CHHapticEngine()
+    newEngine.playsHapticsOnly = playsHapticsOnly
+    newEngine.isAutoShutdownEnabled = isAutoShutdownEnabled
     configureLifecycleHandlers(for: newEngine)
     engine = newEngine
     return newEngine
@@ -99,10 +115,12 @@ public final class HapticEngineManager {
   }
 
   private func handleEngineStopped() {
+    generation += 1
     isEngineRunning = false
   }
 
   private func handleEngineReset() {
+    generation += 1
     isEngineRunning = false
 
     do {

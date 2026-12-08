@@ -32,6 +32,11 @@ let package = Package(
             dependencies: ["HapticsManager"],
             swiftSettings: [.swiftLanguageMode(.v6)]
         ),
+        .testTarget(
+            name: "HapticsManagerTests",
+            dependencies: ["HapticsManager"],
+            swiftSettings: [.swiftLanguageMode(.v6)]
+        ),
     ],
     swiftLanguageModes: [.v6]
 )

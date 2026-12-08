@@ -400,6 +400,23 @@ func playScheduledPattern(events: [CHHapticEvent]) {
 }
 ```
 
+## Haptics Whose Strength Varies
+
+`TransientHaptic` is a tap whose strength is chosen when it plays. `ContinuousHaptic` is a buzz you can strengthen
+and weaken while it runs.
+
+```swift
+TransientHaptic(intensity: 0.7).play()
+
+let pull = ContinuousHaptic()
+pull.update(intensity: 0.3)  // starts it
+pull.update(intensity: 0.8)
+pull.stop()
+```
+
+If your app never plays audio through the haptic engine, set
+`HapticEngineManager.shared.playsHapticsOnly = true`.
+
 ## Built-in Preset Library
 
 The optional `HapticsManagerPresets` target ships 151 named haptic patterns sourced from the [Pulsar](https://github.com/software-mansion/pulsar) open-source library (MIT licence).
