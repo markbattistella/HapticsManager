@@ -5,7 +5,8 @@ import PackageDescription
 let package = Package(
     name: "HapticsManager",
     platforms: [
-        .iOS(.v15)
+        .iOS(.v15),
+        .tvOS(.v16),
     ],
     products: [
         .library(

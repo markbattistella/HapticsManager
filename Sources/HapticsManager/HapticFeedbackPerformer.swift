@@ -11,11 +11,19 @@ import UIKit
 /// Represents the different types of haptic feedback that can be performed.
 public enum HapticFeedback: Sendable {
 
-  /// Triggers an impact-style feedback with a specified intensity.
-  case impact(UIImpactFeedbackGenerator.FeedbackStyle)
+  #if !os(tvOS)
 
-  /// Triggers a notification-style feedback with a specified type.
-  case notification(UINotificationFeedbackGenerator.FeedbackType)
+    /// Triggers an impact-style feedback with a specified intensity.
+    ///
+    /// Not available on tvOS, which has no feedback generators.
+    case impact(UIImpactFeedbackGenerator.FeedbackStyle)
+
+    /// Triggers a notification-style feedback with a specified type.
+    ///
+    /// Not available on tvOS, which has no feedback generators.
+    case notification(UINotificationFeedbackGenerator.FeedbackType)
+
+  #endif
 
   /// Triggers a custom haptic feedback as defined by a `CustomHaptic` instance.
   case custom(any CustomHaptic)
@@ -89,15 +97,17 @@ extension HapticFeedbackPerformer {
 @MainActor
 private func performHapticFeedbackOnMain(_ action: HapticFeedback) {
   switch action {
-  case .impact(let feedbackStyle):
-    let generator = UIImpactFeedbackGenerator(style: feedbackStyle)
-    generator.prepare()
-    generator.impactOccurred()
+  #if !os(tvOS)
+    case .impact(let feedbackStyle):
+      let generator = UIImpactFeedbackGenerator(style: feedbackStyle)
+      generator.prepare()
+      generator.impactOccurred()
 
-  case .notification(let feedbackType):
-    let generator = UINotificationFeedbackGenerator()
-    generator.prepare()
-    generator.notificationOccurred(feedbackType)
+    case .notification(let feedbackType):
+      let generator = UINotificationFeedbackGenerator()
+      generator.prepare()
+      generator.notificationOccurred(feedbackType)
+  #endif
 
   case .custom(let customHaptic):
     customHaptic.play()
